@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Use It Up – Dinner ideas from what's in your fridge</title>
+  <meta name="description" content="Stop wasting groceries. Tell us what's in your fridge and get dinner ideas in seconds.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥕</text></svg>">
+  <style>
+    :root {
+      --green-900: #1f3d2b;
+      --green-700: #2f6b45;
+      --green-500: #4c9a63;
+      --green-100: #e3f1e6;
+      --cream: #fbf7ef;
+      --sand: #f2e8d8;
+      --terracotta: #d9774b;
+      --text: #2b2a26;
+      --muted: #6b665c;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(31, 61, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section { padding: 80px 0; }
+
+    h1, h2, h3 { color: var(--green-900); line-height: 1.2; }
+
+    h2 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin: 0 auto 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .eyebrow {
+      display: block;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 20px 0;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--green-900);
+      text-decoration: none;
+    }
+    .logo span { color: var(--green-500); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--green-700); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green-700); color: var(--white); }
+    .btn-primary:hover { background: var(--green-900); }
+    .btn-outline {
+      border: 2px solid var(--green-700);
+      color: var(--green-700);
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--green-100); }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 100px;
+      background:
+        radial-gradient(circle at 85% 20%, var(--green-100) 0, transparent 45%),
+        radial-gradient(circle at 10% 90%, var(--sand) 0, transparent 40%);
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.75rem, 7vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--green-500); }
+    .hero p {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Hero mock card */
+    .mock {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .mock-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      background: var(--green-100);
+      color: var(--green-900);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .chip.expiring {
+      background: #fbe4d8;
+      color: #8a3d1a;
+    }
+    .recipe {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--cream);
+    }
+    .recipe + .recipe { margin-top: 10px; }
+    .recipe-emoji {
+      font-size: 1.75rem;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .recipe strong { display: block; color: var(--green-900); }
+    .recipe small { color: var(--muted); }
+
+    /* What it does */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .feature-icon {
+      font-size: 1.75rem;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      background: var(--green-100);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .feature h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .feature p { color: var(--muted); }
+
+    /* How it works */
+    .how { background: var(--green-900); }
+    .how h2, .how h3 { color: var(--white); }
+    .how .section-intro { color: #c4d9c9; }
+    .how .eyebrow { color: #f0a77f; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      list-style: none;
+      counter-reset: step;
+    }
+    .step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 28px;
+      counter-increment: step;
+    }
+    .step::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-500);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+    .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .step p { color: #c4d9c9; }
+
+    /* Pricing */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 360px));
+      justify-content: center;
+      gap: 24px;
+    }
+    .plan {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan.featured { border-color: var(--green-500); }
+    .badge {
+      position: absolute;
+      top: -14px;
+      right: 24px;
+      background: var(--terracotta);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .plan h3 { font-size: 1.3rem; margin-bottom: 4px; }
+    .price {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: var(--green-900);
+      margin: 8px 0 20px;
+    }
+    .price span { font-size: 1rem; font-weight: 500; color: var(--muted); }
+    .plan ul { list-style: none; margin-bottom: 28px; flex-grow: 1; }
+    .plan li {
+      padding: 8px 0 8px 30px;
+      position: relative;
+      color: var(--text);
+    }
+    .plan li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-700);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .plan .btn { text-align: center; }
+
+    /* Footer */
+    footer {
+      background: var(--sand);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer strong { color: var(--green-900); }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero .container { grid-template-columns: 1fr; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .pricing { grid-template-columns: minmax(0, 420px); }
+    }
+
+    @media (max-width: 560px) {
+      section { padding: 60px 0; }
+      .hero { padding: 32px 0 64px; }
+      .nav-links { display: none; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+      .feature, .step, .plan { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">Use It <span>Up</span></a>
+      <div class="nav-links">
+        <a href="#what">What it does</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div>
+        <h1>Use It <span>Up</span></h1>
+        <p>Stop wasting groceries. Tell us what's in your fridge and get dinner ideas in seconds.</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Get started free</a>
+          <a href="#how" class="btn btn-outline">See how it works</a>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-label">In your fridge</div>
+        <div class="chips">
+          <span class="chip expiring">Spinach · 1 day</span>
+          <span class="chip expiring">Chicken · 2 days</span>
+          <span class="chip">Eggs</span>
+          <span class="chip">Rice</span>
+          <span class="chip">Garlic</span>
+          <span class="chip">Lemon</span>
+        </div>
+        <div class="mock-label">Cook tonight</div>
+        <div class="recipe">
+          <div class="recipe-emoji">🍋</div>
+          <div><strong>Lemon garlic chicken &amp; spinach</strong><small>25 min · uses 2 expiring items</small></div>
+        </div>
+        <div class="recipe">
+          <div class="recipe-emoji">🍳</div>
+          <div><strong>Spinach fried rice</strong><small>15 min · uses 1 expiring item</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="what">
+    <div class="container">
+      <span class="eyebrow">What it does</span>
+      <h2>Dinner from what you already have</h2>
+      <p class="section-intro">List the ingredients in your kitchen and Use It Up's AI suggests real recipes you can make right now, putting food that's about to expire first, so less ends up in the trash.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🥬</div>
+          <h3>Start with your ingredients</h3>
+          <p>Type in what's in your fridge and pantry. No shopping list or special ingredients needed.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✨</div>
+          <h3>Real recipes, right now</h3>
+          <p>AI suggests practical meals you can actually cook tonight with what you have on hand.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⏰</div>
+          <h3>Expiring food first</h3>
+          <p>Recipes put ingredients that are about to go bad first, so you save money and waste less.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps to dinner</h2>
+      <p class="section-intro">From open fridge to plate in minutes.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <h3>Add your ingredients</h3>
+          <p>List what you have and mark anything that needs to be used soon.</p>
+        </li>
+        <li class="step">
+          <h3>Get AI recipes</h3>
+          <p>Get dinner ideas in seconds, ranked to use your expiring food first.</p>
+        </li>
+        <li class="step">
+          <h3>Cook &amp; save favorites</h3>
+          <p>Follow the recipe, enjoy your meal, and save the ones you love for next time.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, honest pricing</h2>
+      <p class="section-intro">Start free. Upgrade for less than the cost of the food you'll save.</p>
+
+      <div class="pricing">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0<span> / month</span></div>
+          <ul>
+            <li>3 recipes per week</li>
+            <li>Expiring-first suggestions</li>
+          </ul>
+          <a href="#" class="btn btn-outline">Start for free</a>
+        </div>
+        <div class="plan featured">
+          <span class="badge">Best value</span>
+          <h3>Pro</h3>
+          <div class="price">$1<span> / month</span></div>
+          <ul>
+            <li>Unlimited recipes</li>
+            <li>Save your favorite recipes</li>
+            <li>Expiring-first suggestions</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Go Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Created by <strong>Rebecca Plomchok</strong></p>
+    </div>
+  </footer>
+
+</body>
+</html>

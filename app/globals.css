@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Use It Up – Dinner ideas from what's in your fridge</title>
-  <meta name="description" content="Stop wasting groceries. Tell us what's in your fridge and get dinner ideas in seconds.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥕</text></svg>">
-  <style>
-    :root {
+:root {
       --green-900: #1f3d2b;
       --green-700: #2f6b45;
       --green-500: #4c9a63;
@@ -340,140 +331,45 @@
       .hero-actions .btn { width: 100%; text-align: center; }
       .feature, .step, .plan { padding: 24px; }
     }
-  </style>
-</head>
-<body>
 
-  <nav>
-    <div class="container">
-      <a href="#" class="logo">Use It <span>Up</span></a>
-      <div class="nav-links">
-        <a href="#what">What it does</a>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-      </div>
-    </div>
-  </nav>
+/* Nav auth buttons */
+.nav-auth { display: flex; align-items: center; gap: 16px; }
+.nav-auth form { display: inline; }
+.nav-text { color: var(--muted); text-decoration: none; font-weight: 600; }
+.nav-text:hover { color: var(--green-700); }
+.btn-sm { padding: 8px 18px; font-size: 0.9rem; }
+button.btn { cursor: pointer; font: inherit; font-weight: 600; border: none; }
+button.btn-outline { border: 2px solid var(--green-700); }
+button.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 
-  <header class="hero">
-    <div class="container">
-      <div>
-        <h1>Use It <span>Up</span></h1>
-        <p>Stop wasting groceries. Tell us what's in your fridge and get dinner ideas in seconds.</p>
-        <div class="hero-actions">
-          <a href="#pricing" class="btn btn-primary">Get started free</a>
-          <a href="#how" class="btn btn-outline">See how it works</a>
-        </div>
-      </div>
+/* Auth pages */
+.auth-page { display: grid; place-items: center; padding: 40px 20px 80px; }
+.auth-card {
+  width: 100%; max-width: 420px; background: var(--white);
+  border-radius: 24px; padding: 36px; box-shadow: var(--shadow);
+}
+.auth-card h1 { font-size: 1.75rem; margin-bottom: 6px; }
+.auth-sub { color: var(--muted); margin-bottom: 24px; }
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: var(--green-900); font-size: 0.95rem; }
+.auth-form input {
+  font: inherit; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid #d8d2c4; background: var(--cream);
+}
+.auth-form input:focus { outline: 2px solid var(--green-500); border-color: transparent; }
+.auth-error { color: #a33a12; background: #fbe4d8; padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; }
+.auth-switch { margin-top: 20px; text-align: center; color: var(--muted); }
+.auth-switch a { color: var(--green-700); font-weight: 600; }
 
-      <div class="mock" aria-hidden="true">
-        <div class="mock-label">In your fridge</div>
-        <div class="chips">
-          <span class="chip expiring">Spinach · 1 day</span>
-          <span class="chip expiring">Chicken · 2 days</span>
-          <span class="chip">Eggs</span>
-          <span class="chip">Rice</span>
-          <span class="chip">Garlic</span>
-          <span class="chip">Lemon</span>
-        </div>
-        <div class="mock-label">Cook tonight</div>
-        <div class="recipe">
-          <div class="recipe-emoji">🍋</div>
-          <div><strong>Lemon garlic chicken &amp; spinach</strong><small>25 min · uses 2 expiring items</small></div>
-        </div>
-        <div class="recipe">
-          <div class="recipe-emoji">🍳</div>
-          <div><strong>Spinach fried rice</strong><small>15 min · uses 1 expiring item</small></div>
-        </div>
-      </div>
-    </div>
-  </header>
+/* Dashboard */
+.dashboard { padding-top: 32px; padding-bottom: 80px; }
+.dashboard h1 { font-size: 2rem; margin-bottom: 8px; word-break: break-word; }
+.plan-pill {
+  display: inline-block; background: var(--green-100); color: var(--green-900);
+  font-weight: 700; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 24px;
+}
 
-  <section id="what">
-    <div class="container">
-      <span class="eyebrow">What it does</span>
-      <h2>Dinner from what you already have</h2>
-      <p class="section-intro">List the ingredients in your kitchen and Use It Up's AI suggests real recipes you can make right now, putting food that's about to expire first, so less ends up in the trash.</p>
-
-      <div class="features">
-        <div class="feature">
-          <div class="feature-icon">🥬</div>
-          <h3>Start with your ingredients</h3>
-          <p>Type in what's in your fridge and pantry. No shopping list or special ingredients needed.</p>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">✨</div>
-          <h3>Real recipes, right now</h3>
-          <p>AI suggests practical meals you can actually cook tonight with what you have on hand.</p>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">⏰</div>
-          <h3>Expiring food first</h3>
-          <p>Recipes put ingredients that are about to go bad first, so you save money and waste less.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how" class="how">
-    <div class="container">
-      <span class="eyebrow">How it works</span>
-      <h2>Three steps to dinner</h2>
-      <p class="section-intro">From open fridge to plate in minutes.</p>
-
-      <ol class="steps">
-        <li class="step">
-          <h3>Add your ingredients</h3>
-          <p>List what you have and mark anything that needs to be used soon.</p>
-        </li>
-        <li class="step">
-          <h3>Get AI recipes</h3>
-          <p>Get dinner ideas in seconds, ranked to use your expiring food first.</p>
-        </li>
-        <li class="step">
-          <h3>Cook &amp; save favorites</h3>
-          <p>Follow the recipe, enjoy your meal, and save the ones you love for next time.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div class="container">
-      <span class="eyebrow">Pricing</span>
-      <h2>Simple, honest pricing</h2>
-      <p class="section-intro">Start free. Upgrade for less than the cost of the food you'll save.</p>
-
-      <div class="pricing">
-        <div class="plan">
-          <h3>Free</h3>
-          <div class="price">$0<span> / month</span></div>
-          <ul>
-            <li>3 recipes per week</li>
-            <li>Expiring-first suggestions</li>
-          </ul>
-          <a href="#" class="btn btn-outline">Start for free</a>
-        </div>
-        <div class="plan featured">
-          <span class="badge">Best value</span>
-          <h3>Pro</h3>
-          <div class="price">$1<span> / month</span></div>
-          <ul>
-            <li>Unlimited recipes</li>
-            <li>Save your favorite recipes</li>
-            <li>Expiring-first suggestions</li>
-          </ul>
-          <a href="#" class="btn btn-primary">Go Pro</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>Created by <strong>Rebecca Plomchok</strong></p>
-    </div>
-  </footer>
-
-</body>
-</html>
+@media (max-width: 560px) {
+  .nav-auth { gap: 10px; }
+  .auth-card { padding: 24px; }
+}

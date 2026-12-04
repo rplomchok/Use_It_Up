@@ -12,7 +12,35 @@ function readForm(formData) {
   };
 }
 
+// Turns setup problems (missing env vars, database unreachable) into a
+// readable message instead of a blank "server error" page.
+function setupError(err, email) {
+  console.error(err);
+  const msg = /is not set/.test(err.message)
+    ? err.message
+    : "We couldn't reach the database. Please try again in a moment.";
+  return { error: msg, email };
+}
+
 export async function signup(_prev, formData) {
+  try {
+    return await signupInner(formData);
+  } catch (err) {
+    if (err?.digest?.startsWith?.("NEXT_REDIRECT")) throw err;
+    return setupError(err, String(formData.get("email") || ""));
+  }
+}
+
+export async function login(_prev, formData) {
+  try {
+    return await loginInner(formData);
+  } catch (err) {
+    if (err?.digest?.startsWith?.("NEXT_REDIRECT")) throw err;
+    return setupError(err, String(formData.get("email") || ""));
+  }
+}
+
+async function signupInner(formData) {
   const { email, password } = readForm(formData);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Please enter a valid email.", email };
   if (password.length < 8) return { error: "Password must be at least 8 characters.", email };
@@ -28,7 +56,7 @@ export async function signup(_prev, formData) {
   redirect("/dashboard");
 }
 
-export async function login(_prev, formData) {
+async function loginInner(formData) {
   const { email, password } = readForm(formData);
   const { rows } = await query("SELECT id, password_hash FROM users WHERE email = $1", [email]);
   const user = rows[0];

@@ -44,7 +44,24 @@ Rules:
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
+// Wraps the real work so every response echoes back what the user entered:
+// the form keeps their inputs after submitting, and "different recipes" works.
 export async function generateRecipes(_prev, formData) {
+  const inputs = {
+    ingredients: String(formData.get("ingredients") || ""),
+    expiring: String(formData.get("expiring") || ""),
+    time: String(formData.get("time") || "30"),
+    skill: String(formData.get("skill") || "Beginner"),
+    tools: formData.getAll("tools").map(String),
+  };
+  const wantsMore = formData.get("more") === "1";
+  const avoid = wantsMore ? (_prev?.avoid || []) : [];
+  const out = await generate(formData, avoid);
+  const titles = out.result ? out.result.recipes.map((r) => r.title) : [];
+  return { ...out, inputs, avoid: out.result ? [...avoid, ...titles].slice(-15) : avoid };
+}
+
+async function generate(formData, avoid) {
   const user = await getCurrentUser();
   if (!user) return { error: "Please log in again." };
 
@@ -87,6 +104,7 @@ export async function generateRecipes(_prev, formData) {
     `Time I have: ${time} minutes`,
     `My cooking skill: ${skill}`,
     `Kitchen tools I own: ${tools.length ? tools.join(", ") : "stovetop and a pan only"}`,
+    avoid.length && `I've already seen these, so give me 3 clearly different ideas: ${avoid.join("; ")}`,
   ]
     .filter(Boolean)
     .join("\n");

@@ -55,29 +55,29 @@ export default function RecipeForm({ isPro }) {
 
         <label>
           Ingredients you have
-          <textarea name="ingredients" rows={3} placeholder="e.g. eggs, rice, spinach, half an onion, cheddar, tortillas" />
+          <textarea name="ingredients" rows={3} defaultValue={state?.inputs?.ingredients ?? ""} placeholder="e.g. eggs, rice, spinach, half an onion, cheddar, tortillas" />
         </label>
         <label>
           Anything about to go bad?
-          <input name="expiring" placeholder="e.g. spinach (1 day), chicken (2 days)" />
+          <input name="expiring" defaultValue={state?.inputs?.expiring ?? ""} placeholder="e.g. spinach (1 day), chicken (2 days)" />
         </label>
 
         <div className="form-row">
           <label>
-            Time
-            <select name="time" defaultValue="30">
-              <option value="15">15 min</option>
-              <option value="30">30 min</option>
-              <option value="45">45 min</option>
-              <option value="60">1 hour</option>
+            How much time do you have to cook?
+            <select name="time" defaultValue={state?.inputs?.time ?? "30"}>
+              <option value="15">15 minutes or less</option>
+              <option value="30">About 30 minutes</option>
+              <option value="45">About 45 minutes</option>
+              <option value="60">An hour or more</option>
             </select>
           </label>
           <label>
-            Skill level
-            <select name="skill" defaultValue="Beginner">
-              <option>Beginner</option>
-              <option>Intermediate</option>
-              <option>Confident</option>
+            How comfortable are you cooking?
+            <select name="skill" defaultValue={state?.inputs?.skill ?? "Beginner"}>
+              <option value="Beginner">Beginner: I can boil pasta and scramble eggs</option>
+              <option value="Intermediate">Intermediate: I can follow most recipes</option>
+              <option value="Confident">Confident: I cook often and like a challenge</option>
             </select>
           </label>
         </div>
@@ -87,7 +87,7 @@ export default function RecipeForm({ isPro }) {
           <div className="tool-grid">
             {TOOLS.map((t) => (
               <label key={t} className="tool-check">
-                <input type="checkbox" name="tools" value={t} defaultChecked={t === "Stovetop" || t === "Microwave"} /> {t}
+                <input type="checkbox" name="tools" value={t} defaultChecked={state?.inputs ? state.inputs.tools.includes(t) : t === "Stovetop" || t === "Microwave"} /> {t}
               </label>
             ))}
           </div>
@@ -101,6 +101,11 @@ export default function RecipeForm({ isPro }) {
         <button className="btn btn-primary" type="submit" disabled={pending}>
           {pending ? "Cooking up ideas… (up to 30 seconds)" : "Get recipes"}
         </button>
+        {state?.result && (
+          <button className="btn btn-outline" type="submit" name="more" value="1" disabled={pending}>
+            Show me 3 different recipes
+          </button>
+        )}
         {!isPro && <p className="fine-print">Free plan: 3 recipe requests per week.</p>}
       </form>
 

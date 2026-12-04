@@ -91,8 +91,8 @@ export default function Home() {
               <p>How much time you have, how confident you are in the kitchen, and what tools you've got.</p>
             </li>
             <li className="step">
-              <h3>Cook &amp; save favorites</h3>
-              <p>Get step-by-step recipes made for you, and save the ones you love for next time.</p>
+              <h3>Cook &amp; enjoy</h3>
+              <p>Follow simple step-by-step recipes made for your kitchen, and stop tossing food you paid for.</p>
             </li>
           </ol>
         </div>
@@ -124,7 +124,7 @@ export default function Home() {
               <ul>
                 <li>Unlimited recipes</li>
                 <li>Photo or typed ingredients</li>
-                <li>Save your favorite recipes</li>
+                <li>Matched to your time, skill &amp; tools</li>
                 <li>Expiring-first suggestions</li>
               </ul>
               <Link href="/signup" className="btn btn-primary">Go Pro</Link>

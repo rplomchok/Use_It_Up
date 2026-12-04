@@ -39,7 +39,7 @@ export default async function Dashboard({ searchParams }) {
           <form action={startCheckout} className="upgrade-banner">
             <div>
               <strong>Go Pro for $1/month</strong>
-              <span>Unlimited recipes and saved favorites.</span>
+              <span>Unlimited recipes, every day of the week.</span>
             </div>
             <button className="btn btn-primary" type="submit">Go Pro</button>
           </form>

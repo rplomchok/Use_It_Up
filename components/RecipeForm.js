@@ -143,7 +143,7 @@ function Results({ result }) {
             </div>
             <div>
               <h4>Steps</h4>
-              <ol>{r.steps.map((s, n) => <li key={n}>{s}</li>)}</ol>
+              <ol>{r.steps.map((s, n) => <li key={n}>{s.replace(/^\s*(step\s*)?\d+[.):]\s*/i, "")}</li>)}</ol>
             </div>
           </div>
         </details>

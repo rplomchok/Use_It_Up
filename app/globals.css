@@ -373,3 +373,37 @@ button.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
   .nav-auth { gap: 10px; }
   .auth-card { padding: 24px; }
 }
+
+/* Recipe generator */
+.recipe-form { display: flex; flex-direction: column; gap: 16px; }
+.recipe-form label, .recipe-form legend { display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: var(--green-900); font-size: 0.95rem; }
+.recipe-form textarea, .recipe-form input:not([type=checkbox]), .recipe-form select {
+  font: inherit; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #d8d2c4; background: var(--cream); font-weight: 400;
+}
+.recipe-form fieldset { border: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.recipe-form .tool-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; color: var(--text); }
+.photo-drop {
+  display: grid !important; place-items: center; min-height: 120px; border: 2px dashed #cfc6b3; border-radius: 16px;
+  background: var(--cream); color: var(--muted) !important; cursor: pointer; text-align: center; padding: 16px; overflow: hidden;
+}
+.photo-drop img { max-height: 260px; max-width: 100%; border-radius: 12px; }
+.link-btn { background: none; border: none; color: var(--green-700); font: inherit; font-weight: 600; cursor: pointer; align-self: flex-start; }
+.fine-print { color: var(--muted); font-size: 0.85rem; text-align: center; }
+.results { margin-top: 32px; }
+.recipe-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 22px; margin-bottom: 14px; }
+.recipe-card summary { display: flex; gap: 14px; align-items: center; cursor: pointer; list-style: none; }
+.recipe-card summary::-webkit-details-marker { display: none; }
+.recipe-card summary strong { display: block; color: var(--green-900); font-size: 1.1rem; }
+.recipe-card summary small { color: var(--muted); }
+.recipe-card .recipe-emoji { background: var(--green-100); }
+.why { margin: 14px 0; color: var(--muted); font-style: italic; }
+.recipe-cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
+.recipe-cols h4 { color: var(--green-900); margin: 8px 0 6px; }
+.recipe-cols ul, .recipe-cols ol { padding-left: 20px; }
+.recipe-cols li { margin-bottom: 6px; }
+@media (max-width: 700px) {
+  .tool-grid { grid-template-columns: repeat(2, 1fr); }
+  .recipe-cols, .form-row { grid-template-columns: 1fr; }
+}

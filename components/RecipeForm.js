@@ -95,7 +95,7 @@ export default function RecipeForm({ isPro }) {
 
         {state?.error && (
           <p className="auth-error" role="alert">
-            {state.error} {state.limit && <a href="/#pricing">See Pro</a>}
+            {state.error} {state.limit && "Use the Go Pro button above."}
           </p>
         )}
         <button className="btn btn-primary" type="submit" disabled={pending}>

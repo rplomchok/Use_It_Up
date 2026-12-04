@@ -407,3 +407,13 @@ button.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
   .tool-grid { grid-template-columns: repeat(2, 1fr); }
   .recipe-cols, .form-row { grid-template-columns: 1fr; }
 }
+
+/* Billing */
+.upgrade-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: var(--green-100); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 20px;
+}
+.upgrade-banner strong { display: block; color: var(--green-900); font-size: 1.1rem; }
+.upgrade-banner span { color: var(--muted); }
+.notice-ok { background: var(--green-100); color: var(--green-900); padding: 10px 14px; border-radius: 10px; margin-bottom: 20px; font-weight: 600; }
+.dashboard .auth-error { margin-bottom: 20px; }
